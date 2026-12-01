@@ -1,1 +1,0 @@
-# ufuk-guney.github.io
