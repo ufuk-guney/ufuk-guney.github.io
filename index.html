@@ -1,62 +1,775 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Puffy Match - Ugallo Games</title>
-  <meta name="description" content="Discover Puffy Match, a relaxing sort and match puzzle game by Ugallo Games.">
+  <title>Puffy Match – A cozy sort &amp; match puzzle by Ugallo Games</title>
+  <meta name="description" content="Puffy Match is a relaxing sort and match puzzle game by Ugallo Games. Drag fluffy cubes, match three of a kind and play through 300 levels, live events and a cast of cute Puffy characters.">
+  <meta name="theme-color" content="#0f5be0">
+  <link rel="canonical" href="https://ufuk-guney.github.io/puffy-match-privacy/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ugallo Games">
+  <meta property="og:title" content="Puffy Match – Relax, sort and match!">
+  <meta property="og:description" content="A cozy sort and match puzzle full of fluffy cubes, cute Puffy characters and live events. Made by Ugallo Games.">
+  <meta property="og:url" content="https://ufuk-guney.github.io/puffy-match-privacy/">
+  <meta property="og:image" content="https://ufuk-guney.github.io/puffy-match-privacy/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/logo.webp">
+  <link rel="preload" as="image" href="assets/screen-home.webp">
+
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --sky-top: #0a4bd3;
+      --sky-mid: #1b7af3;
+      --sky-low: #63b9ff;
+      --navy: #0d1a6e;
+      --navy-deep: #070f47;
+      --royal: #2443dc;
+      --gold: #ffcc3d;
+      --gold-deep: #e89b00;
+      --green: #3cc924;
+      --green-deep: #15790c;
+      --cream: #fff8ea;
+      --ink: #1a2466;
+      --muted: #55608f;
+      --ugallo: #710303;
+      --ugallo-deep: #4c0202;
+      --display: "Titan One", "Lilita One", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+      --ui: "Lilita One", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+      --body: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --wrap: min(1160px, 100% - 40px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-      background: linear-gradient(180deg, #eaf6ff, #fff5f9);
-      color: #35445b;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      font-family: var(--body);
+      font-weight: 500;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
     }
-    main {
-      max-width: 620px;
-      background: white;
-      padding: 48px 32px;
-      border-radius: 28px;
-      box-shadow: 0 12px 40px rgba(70,100,140,.10);
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: var(--wrap); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      transition: background-color .3s, box-shadow .3s, backdrop-filter .3s;
     }
-    h1 { color: #6489c7; font-size: 38px; margin-bottom: 8px; }
-    h2 { font-size: 20px; margin-top: 32px; }
-    p { line-height: 1.7; color: #718096; }
-    a {
-      display: inline-block;
-      margin: 8px;
-      color: #6489c7;
-      text-decoration: none;
-      font-weight: 600;
+    .site-header.scrolled {
+      background: rgba(13, 44, 168, .92);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      backdrop-filter: blur(14px) saturate(1.4);
+      box-shadow: 0 6px 24px rgba(4, 14, 70, .28);
     }
-    .brand { font-size: 13px; letter-spacing: 3px; color: #a0aec0; }
+    .nav { display: flex; align-items: center; gap: 22px; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; margin-right: auto; }
+    .brand img { width: 42px; height: 42px; border-radius: 11px; box-shadow: 0 4px 10px rgba(0, 0, 0, .28), 0 0 0 2px rgba(255, 255, 255, .55); }
+    .brand span { font-family: var(--ui); font-size: 23px; letter-spacing: .3px; text-shadow: 0 2px 0 rgba(6, 22, 110, .45); }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      display: block; padding: 8px 14px; border-radius: 999px;
+      font-weight: 800; font-size: 15px; color: #fff; text-decoration: none;
+      transition: background-color .2s;
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, .18); }
+    .nav-links .pill a { background: #fff; color: #1241c4; box-shadow: 0 3px 0 rgba(6, 22, 110, .35); }
+    .nav-links .pill a:hover { background: #fff3cf; }
+    .menu-btn {
+      display: none; width: 44px; height: 44px; border: 0; border-radius: 12px; cursor: pointer;
+      background: rgba(255, 255, 255, .18); color: #fff;
+    }
+    .menu-btn svg { width: 22px; height: 22px; display: block; margin: auto; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 28px 15px; border-radius: 18px; text-decoration: none; cursor: pointer;
+      font-family: var(--ui); font-size: 21px; letter-spacing: .4px; line-height: 1.1;
+      transition: transform .15s, box-shadow .15s, filter .15s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:active { transform: translateY(3px); }
+    .btn-play {
+      color: #fff; text-shadow: 0 2px 0 rgba(10, 80, 4, .7);
+      background: linear-gradient(180deg, #74ea4e 0%, #3cc924 48%, #25a514 100%);
+      border: 3px solid var(--gold);
+      box-shadow: 0 6px 0 var(--green-deep), 0 14px 26px rgba(4, 20, 90, .35), inset 0 2px 0 rgba(255, 255, 255, .45);
+    }
+    .btn-play:active { box-shadow: 0 2px 0 var(--green-deep), 0 6px 14px rgba(4, 20, 90, .35), inset 0 2px 0 rgba(255, 255, 255, .45); }
+    .btn-ghost {
+      color: #fff; background: rgba(255, 255, 255, .16);
+      border: 3px solid rgba(255, 255, 255, .7);
+      box-shadow: 0 6px 0 rgba(6, 30, 130, .35);
+    }
+    .btn-store {
+      flex-direction: column; align-items: flex-start; gap: 0; padding: 10px 22px 11px;
+      color: #fff; background: #0a0f2e; border: 2px solid rgba(255, 255, 255, .35);
+      box-shadow: 0 6px 0 rgba(3, 8, 40, .55);
+    }
+    .btn-store small { font-family: var(--body); font-weight: 700; font-size: 11px; letter-spacing: .6px; text-transform: uppercase; opacity: .8; }
+    [hidden] { display: none !important; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: 118px 0 150px;
+      color: #fff;
+      background:
+        radial-gradient(90% 55% at 72% 46%, rgba(160, 222, 255, .55) 0%, rgba(160, 222, 255, 0) 70%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-low) 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 30px; }
+    .presents {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px 8px 14px; border-radius: 999px;
+      background: var(--ugallo); color: #fff;
+      font-weight: 800; font-size: 13px; letter-spacing: 2.2px; text-transform: uppercase;
+      box-shadow: 0 4px 0 rgba(40, 0, 0, .45), 0 10px 20px rgba(4, 20, 90, .25);
+    }
+    .presents img { height: 17px; width: auto; margin-top: -3px; }
+    .logo { width: min(520px, 100%); margin: 20px 0 14px -8px; filter: drop-shadow(0 16px 22px rgba(6, 22, 110, .4)); }
+    .logo img { width: 100%; }
+    .tagline { font-family: var(--ui); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; text-shadow: 0 3px 0 rgba(6, 30, 130, .45); }
+    .lede { margin-top: 14px; max-width: 480px; font-size: 19px; font-weight: 700; color: #eaf5ff; text-shadow: 0 1px 0 rgba(6, 30, 130, .3); }
+    .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+
+    .stage { position: relative; width: min(520px, 100%); aspect-ratio: 520 / 650; margin-inline: auto; }
+    .phone {
+      position: absolute; padding: 2.1%;
+      border-radius: 15% / 7%;
+      background: linear-gradient(150deg, #3a458f 0%, #0a0f38 45%, #050824 100%);
+      box-shadow: 0 40px 60px -24px rgba(3, 14, 80, .75), 0 0 0 2px rgba(255, 255, 255, .14) inset;
+    }
+    .phone img { width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: 13% / 6%; }
+    .stage .phone.back { width: 45%; left: 3%; top: 15%; rotate: -9deg; }
+    .stage .phone.front { width: 53%; right: 7%; top: 1%; rotate: 5deg; }
+    .floaty { position: absolute; animation: floaty var(--t, 6s) ease-in-out var(--d, 0s) infinite; filter: drop-shadow(0 12px 12px rgba(4, 20, 100, .35)); }
+    @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+
+    .cloud { position: absolute; z-index: -1; width: 190px; height: 58px; border-radius: 999px; background: #fff; opacity: .92; animation: drift var(--t, 60s) linear infinite alternate; }
+    .cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+    .cloud::before { width: 84px; height: 84px; left: 28px; top: -40px; }
+    .cloud::after { width: 62px; height: 62px; left: 96px; top: -24px; }
+    @keyframes drift { from { translate: 0 0; } to { translate: var(--x, 70px) 0; } }
+
+    .edge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(50px, 8vw, 110px); display: block; }
+
+    /* ---------- Sections ---------- */
+    section { position: relative; }
+    .pad { padding: clamp(64px, 9vw, 112px) 0; }
+    .eyebrow {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      font-weight: 800; font-size: 13px; letter-spacing: 2.4px; text-transform: uppercase;
+      background: #ffe3a6; color: #8a5200;
+    }
+    .title { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; margin-top: 16px; letter-spacing: .2px; }
+    .sub { margin-top: 16px; max-width: 620px; font-size: 19px; color: var(--muted); font-weight: 700; }
+    .center { text-align: center; }
+    .center .sub { margin-inline: auto; }
+    .on-dark .eyebrow { background: rgba(255, 255, 255, .16); color: #ffe08a; }
+    .on-dark .title { color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, .22); }
+    .on-dark .sub { color: #cfdcff; }
+
+    /* ---------- The game ---------- */
+    .about-grid { display: grid; grid-template-columns: .82fr 1fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+    .poster { position: relative; max-width: 420px; margin-inline: auto; }
+    .poster > img:first-child {
+      width: 100%; border-radius: 34px; rotate: -2.5deg;
+      border: 7px solid #fff;
+      box-shadow: 0 0 0 4px var(--gold), 0 30px 50px -18px rgba(20, 40, 130, .5);
+    }
+    .about p + p { margin-top: 14px; }
+    .about .body { margin-top: 18px; font-size: 18px; color: #3b4577; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+    .stat {
+      padding: 16px 10px 14px; border-radius: 20px; text-align: center; background: #fff;
+      box-shadow: 0 5px 0 #f0e2c0, 0 14px 24px -12px rgba(120, 90, 20, .35);
+    }
+    .stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 36px; line-height: 1; color: var(--c); }
+    .stat span { display: block; margin-top: 6px; font-weight: 800; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+
+    /* ---------- How to play ---------- */
+    .play { background: linear-gradient(180deg, var(--cream) 0%, #e6f3ff 100%); }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 48px; }
+    .step { background: #fff; border-radius: 30px; padding: 14px 14px 28px; box-shadow: 0 6px 0 #d5e4fb, 0 24px 40px -22px rgba(20, 50, 150, .45); }
+    .board {
+      position: relative; height: 250px; border-radius: 20px; overflow: hidden;
+      display: flex; align-items: flex-end; justify-content: center; gap: 12px; padding-bottom: 24px;
+      background: radial-gradient(120% 90% at 50% 0%, #2f4be0 0%, #1a2aa8 45%, #0b1260 100%);
+    }
+    .col {
+      display: flex; flex-direction: column-reverse; gap: 3px;
+      width: 58px; height: 191px; padding: 4px; border-radius: 12px;
+      background: #050826; box-shadow: 0 0 0 2px #33429f, 0 8px 14px rgba(0, 0, 0, .35);
+    }
+    .col img { width: 50px; height: 44px; object-fit: contain; }
+    .col.glow { box-shadow: 0 0 0 3px var(--gold), 0 0 26px 4px rgba(255, 214, 80, .7); }
+    .board .lifted { position: absolute; width: 58px; left: 50%; top: 20px; margin-left: -29px; rotate: 9deg; filter: drop-shadow(0 12px 8px rgba(0, 0, 0, .45)); animation: floaty 3.4s ease-in-out infinite; }
+    .board .arrow { position: absolute; left: 50%; top: 34px; width: 150px; margin-left: -4px; }
+    .spark { position: absolute; color: #fff6c2; font-size: var(--s, 22px); line-height: 1; animation: twinkle 2.2s ease-in-out var(--d, 0s) infinite; text-shadow: 0 0 12px rgba(255, 220, 90, .9); }
+    @keyframes twinkle { 0%, 100% { scale: .5; opacity: .35; } 50% { scale: 1.1; opacity: 1; } }
+    .board .prize { position: absolute; }
+    .ribbon {
+      position: absolute; top: 22px; left: 50%; translate: -50% 0; white-space: nowrap;
+      padding: 6px 20px 8px; border-radius: 14px; font-family: var(--ui); font-size: 22px; color: #fff;
+      background: linear-gradient(180deg, #3f63f5, #2238c9); border: 3px solid var(--gold);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, .3); text-shadow: 0 2px 0 rgba(0, 0, 0, .3);
+    }
+    .step-text { padding: 22px 14px 0; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 6px; align-items: center; }
+    .num {
+      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      font-family: var(--ui); font-size: 22px; color: #fff; background: linear-gradient(180deg, #ffb52e, #f28a00);
+      box-shadow: 0 3px 0 #b86200, inset 0 2px 0 rgba(255, 255, 255, .5);
+    }
+    .step h3 { font-family: var(--ui); font-weight: 400; font-size: 26px; line-height: 1.1; }
+    .step p { grid-column: 1 / -1; color: var(--muted); font-weight: 700; font-size: 16.5px; line-height: 1.55; }
+
+    /* ---------- Screenshots ---------- */
+    .screens { background: radial-gradient(100% 70% at 50% 0%, #2a45d8 0%, var(--navy) 46%, var(--navy-deep) 100%); overflow: hidden; }
+    .stars { position: absolute; inset: 0; pointer-events: none; }
+    .shots-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .arrows { display: flex; gap: 10px; }
+    .arrows button {
+      width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--gold); cursor: pointer; color: #fff;
+      background: linear-gradient(180deg, #4b72ff, #2238c9); box-shadow: 0 4px 0 #0a1568; transition: transform .15s;
+    }
+    .arrows button:hover { transform: translateY(-2px); }
+    .arrows button:active { transform: translateY(2px); }
+    .arrows svg { width: 22px; height: 22px; display: block; margin: auto; }
+    .shots {
+      display: flex; gap: clamp(18px, 2.6vw, 32px); margin-top: 40px;
+      padding: 14px max(20px, calc((100vw - 1160px) / 2)) 26px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .shots::-webkit-scrollbar { display: none; }
+    .shot { flex: 0 0 clamp(210px, 21vw, 248px); scroll-snap-align: center; margin: 0; }
+    .shot .phone { position: relative; box-shadow: 0 30px 40px -22px rgba(0, 0, 0, .7), 0 0 0 2px rgba(255, 255, 255, .14) inset; transition: translate .3s; }
+    .shot:hover .phone { translate: 0 -8px; }
+    .shot figcaption { margin-top: 18px; text-align: center; color: #fff; }
+    .shot figcaption b { display: block; font-family: var(--ui); font-weight: 400; font-size: 20px; line-height: 1.2; }
+    .shot figcaption span { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 700; color: #b9c8ff; line-height: 1.4; }
+
+    /* ---------- Events ---------- */
+    .events { background: linear-gradient(180deg, var(--navy-deep) 0%, #2a1a8f 45%, #5a27c9 100%); }
+    .event-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 58px 22px; margin-top: 92px; }
+    .event {
+      position: relative; padding: 68px 20px 24px; border-radius: 26px; text-align: center;
+      background: linear-gradient(180deg, rgba(86, 122, 255, .55) 0%, rgba(40, 62, 200, .55) 100%);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, .22) inset, 0 6px 0 rgba(8, 10, 70, .5), 0 22px 34px -18px rgba(0, 0, 0, .6);
+      transition: translate .25s;
+    }
+    .event:hover { translate: 0 -6px; }
+    .event img { position: absolute; left: 50%; top: -52px; width: 108px; height: 108px; object-fit: contain; margin-left: -54px; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .4)); transition: scale .25s, rotate .25s; }
+    .event:hover img { scale: 1.08; rotate: -4deg; }
+    .event h3 { font-family: var(--ui); font-weight: 400; font-size: 23px; line-height: 1.15; color: #ffe08a; text-shadow: 0 2px 0 rgba(0, 0, 0, .28); }
+    .event p { margin-top: 8px; font-size: 15.5px; line-height: 1.5; font-weight: 700; color: #e5ebff; }
+
+    /* ---------- Puffies ---------- */
+    .puffies { background: var(--cream); overflow: hidden; }
+    .puffies::before, .puffies::after { content: ""; position: absolute; border-radius: 50%; filter: blur(10px); }
+    .puffies::before { width: 520px; height: 520px; left: -200px; top: 60px; background: radial-gradient(circle, #ffd9ec 0%, rgba(255, 217, 236, 0) 70%); }
+    .puffies::after { width: 600px; height: 600px; right: -240px; bottom: -80px; background: radial-gradient(circle, #cfeaff 0%, rgba(207, 234, 255, 0) 70%); }
+    .puffy-grid { position: relative; z-index: 1; list-style: none; padding: 0; margin: 50px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); }
+    .puffy {
+      min-width: 0; aspect-ratio: 1; border-radius: 32px; display: grid; place-items: center; padding: 14%;
+      background: radial-gradient(circle at 50% 35%, #fff 0%, var(--bg) 100%);
+      box-shadow: 0 6px 0 var(--edge), 0 20px 30px -18px rgba(60, 60, 120, .45);
+      transition: translate .25s, rotate .25s;
+    }
+    .puffy:hover { translate: 0 -8px; rotate: -3deg; }
+    .puffy img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 6px rgba(40, 40, 90, .22)); animation: floaty 5s ease-in-out var(--d, 0s) infinite; }
+
+    /* ---------- Studio ---------- */
+    .studio { color: #fff; background: radial-gradient(90% 80% at 20% 0%, #9b0b0b 0%, var(--ugallo) 48%, var(--ugallo-deep) 100%); }
+    .studio-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+    .wordmark { width: min(360px, 78%); }
+    .wordmark-sub { margin-top: 10px; font-weight: 800; letter-spacing: 9px; text-transform: uppercase; font-size: 15px; color: #f3bdbd; padding-left: 4px; }
+    .studio .eyebrow { background: rgba(255, 255, 255, .14); color: #ffd9d9; }
+    .studio .title { color: #fff; }
+    .studio .body { margin-top: 18px; font-size: 19px; font-weight: 700; color: #ffe3e3; }
+
+    .help { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .help a {
+      display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 24px; text-decoration: none;
+      background: #fff; color: var(--ink); box-shadow: 0 6px 0 rgba(40, 0, 0, .5); transition: translate .2s;
+    }
+    .help a:hover { translate: 0 -4px; }
+    .help .ico { flex: none; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: #ffe9e9; color: var(--ugallo); }
+    .help .ico svg { width: 28px; height: 28px; }
+    .help b { display: block; font-family: var(--ui); font-weight: 400; font-size: 23px; line-height: 1.2; }
+    .help span { display: block; font-size: 15.5px; font-weight: 700; color: var(--muted); }
+    .help .go { margin-left: auto; width: 24px; height: 24px; color: var(--ugallo); flex: none; }
+
+    /* ---------- Footer ---------- */
+    footer { background: #2f0101; color: #f3caca; padding: 34px 0; font-size: 15px; font-weight: 700; }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+    .foot .brand { margin-right: auto; }
+    .foot .brand img { width: 36px; height: 36px; box-shadow: none; }
+    .foot .brand span { font-size: 20px; text-shadow: none; }
+    .foot a { text-decoration: none; }
+    .foot a:hover { color: #fff; text-decoration: underline; }
+
+    /* ---------- Reveal on scroll ---------- */
+    .js .reveal { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--rd, 0s); }
+    .js .reveal.in { opacity: 1; translate: 0 0; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1020px) {
+      .event-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+    }
+    @media (max-width: 900px) {
+      .hero { padding: 104px 0 110px; text-align: center; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .logo { margin-inline: auto; }
+      .lede { margin-inline: auto; }
+      .cta { justify-content: center; }
+      .stage { width: min(430px, 100%); }
+      .hero .cloud:nth-of-type(n+3) { display: none; }
+      .about-grid, .studio-grid { grid-template-columns: 1fr; }
+      .about { text-align: center; }
+      .poster { max-width: min(400px, 84%); }
+      .stats { max-width: 520px; margin-inline: auto; }
+      .studio-grid { text-align: center; }
+      .wordmark { margin-inline: auto; }
+      .wordmark-sub { padding-left: 9px; }
+      .help { grid-template-columns: 1fr; }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 72px; right: 20px; left: 20px;
+        flex-direction: column; align-items: stretch; gap: 2px; padding: 12px; border-radius: 22px;
+        background: #0d2a9e; box-shadow: 0 18px 40px rgba(4, 14, 70, .45);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 16px; font-size: 17px; }
+      .nav-links .pill { margin-top: 6px; }
+      .nav-links .pill a { text-align: center; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .puffy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .puffy { border-radius: 24px; }
+      .event-grid { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; }
+      .shots-head { flex-direction: column; align-items: center; text-align: center; }
+      .arrows { display: none; }
+      .btn { font-size: 19px; padding: 13px 22px 14px; }
+      .cloud { scale: .7; }
+      .foot { justify-content: center; text-align: center; }
+      .foot .brand { margin-right: 0; width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; translate: 0 0; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="top">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="#top">
+        <img src="assets/app-icon.webp" alt="" width="42" height="42">
+        <span>Puffy Match</span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#game">The Game</a></li>
+        <li><a href="#play">How to Play</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#puffies">Puffies</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li class="pill"><a href="https://ufuk-guney.github.io/puffy-match-privacy/support.html">Support</a></li>
+      </ul>
+    </nav>
+  </header>
+
   <main>
-    <div class="brand">UGALLO GAMES</div>
-    <h1>Puffy Match</h1>
-    <p>
-      Relax, sort and match!
-      Discover a cozy puzzle adventure filled with
-      cute puffy characters and handcrafted levels.
-    </p>
-    <h2>About Us</h2>
-    <p>
-      Ugallo Games is an independent game studio
-      creating fun and relaxing mobile gaming experiences.
-    </p>
-    <h2>Support & Information</h2>
-    <a href="https://ufuk-guney.github.io/puffy-match-privacy/support.html">Support</a>
-    <a href="https://ufuk-guney.github.io/puffy-match-privacy/privacy-policy.html">Privacy Policy</a>
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <span class="cloud" style="left:-3%; top:120px; --t:70s; --x:90px;"></span>
+      <span class="cloud" style="left:38%; top:84px; scale:.62; opacity:.75; --t:90s; --x:-70px;"></span>
+      <span class="cloud" style="right:-2%; top:310px; scale:.85; --t:80s; --x:-110px;"></span>
+      <span class="cloud" style="left:6%; bottom:150px; scale:.7; opacity:.7; --t:65s; --x:120px;"></span>
+
+      <div class="wrap hero-grid">
+        <div>
+          <span class="presents"><img src="assets/ugallo-wordmark.webp" alt="Ugallo" width="720" height="263"> Games presents</span>
+
+          <h1 class="logo"><img src="assets/logo.webp" alt="Puffy Match" width="1002" height="517"></h1>
+
+          <p class="tagline">Relax, sort and match!</p>
+          <p class="lede">A cozy puzzle adventure full of fluffy cubes, cute Puffy characters and levels made to unwind with.</p>
+
+          <div class="cta">
+            <!-- Store buttons stay hidden until STORE_LINKS at the bottom of this file is filled in. -->
+            <a class="btn btn-store" data-store="ios" hidden rel="noopener"><small>Download on the</small>App Store</a>
+            <a class="btn btn-store" data-store="android" hidden rel="noopener"><small>Get it on</small>Google Play</a>
+            <a class="btn btn-play" href="#play">How to Play</a>
+            <a class="btn btn-ghost" href="#puffies">Meet the Puffies</a>
+          </div>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <img class="floaty" src="assets/puffy-04.webp" alt="" width="300" height="267" style="width:27%; left:-3%; top:1%; --t:7s;">
+          <div class="phone back"><img src="assets/screen-gameplay.webp" alt="" width="600" height="1304"></div>
+          <div class="phone front"><img src="assets/screen-home.webp" alt="" width="600" height="1304"></div>
+          <img class="floaty" src="assets/puffy-03.webp" alt="" width="286" height="293" style="width:21%; right:-5%; top:9%; --t:6s; --d:-2s;">
+          <img class="floaty" src="assets/cube-pink.webp" alt="" width="158" height="160" style="width:12%; right:-1%; top:50%; rotate:14deg; --t:5s; --d:-1s;">
+          <img class="floaty" src="assets/puffy-01.webp" alt="" width="245" height="300" style="width:23%; left:27%; bottom:0; --t:6.5s; --d:-3s;">
+          <img class="floaty" src="assets/cube-yellow.webp" alt="" width="158" height="160" style="width:13%; left:1%; bottom:9%; rotate:-12deg; --t:5.5s; --d:-2.5s;">
+          <img class="floaty" src="assets/coins.webp" alt="" width="220" height="177" style="width:19%; right:1%; bottom:3%; --t:7s; --d:-4s;">
+        </div>
+      </div>
+
+      <svg class="edge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fff8ea" d="M0 110V62c60-34 128-34 176 0 40-50 132-56 186-8 46-40 122-40 166 2 52-44 140-44 190 4 44-36 112-34 152 6 50-48 142-48 190 0 44-38 118-36 160 6 50-40 150-44 220 18v20z"/>
+      </svg>
+    </section>
+
+    <!-- ============ The game ============ -->
+    <section class="pad" id="game">
+      <div class="wrap about-grid">
+        <div class="poster reveal">
+          <img src="assets/key-art.webp" alt="Five fluffy cube characters floating above a colourful cube road" width="800" height="981" loading="lazy">
+          <img class="floaty" src="assets/cube-rainbow.webp" alt="" width="189" height="187" loading="lazy" style="width:24%; right:-9%; top:-6%; rotate:10deg; --t:6s;">
+          <img class="floaty" src="assets/heart.webp" alt="" width="120" height="101" loading="lazy" style="width:17%; left:-7%; bottom:8%; rotate:-14deg; --t:5s; --d:-2s;">
+        </div>
+        <div class="about reveal" style="--rd:.1s">
+          <span class="eyebrow">The Game</span>
+          <h2 class="title">A cozy puzzle with a fluffy heart</h2>
+          <div class="body">
+            <p>Puffy Match is a sort and match puzzle you can play at your own pace. Move soft, fuzzy cubes between columns, bring three of a kind together and enjoy the pop.</p>
+            <p>It starts gentle and grows into a real brain teaser, with mystery cubes, locked columns and boss levels along the way. Every win also moves you forward in live events, tournaments and reward trails.</p>
+          </div>
+          <div class="stats">
+            <div class="stat" style="--c:#f2625c"><b>300</b><span>Levels</span></div>
+            <div class="stat" style="--c:#7a3fe0"><b>7</b><span>Live events</span></div>
+            <div class="stat" style="--c:#f39a12"><b>15</b><span>Puffies</span></div>
+            <div class="stat" style="--c:#22a8ec"><b>4</b><span>Boosters</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How to play ============ -->
+    <section class="pad play" id="play">
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">How to Play</span>
+          <h2 class="title">Three steps to a happy pop</h2>
+          <p class="sub">No timers and no rush. Just you, a board of fluffy cubes and a handful of moves.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <div class="board" aria-hidden="true">
+              <div class="col"><img src="assets/cube-yellow.webp" alt="" loading="lazy"><img src="assets/cube-blue.webp" alt="" loading="lazy"><img src="assets/cube-purple.webp" alt="" loading="lazy"></div>
+              <div class="col"><img src="assets/cube-green.webp" alt="" loading="lazy"><img src="assets/cube-green.webp" alt="" loading="lazy"></div>
+              <div class="col"><img src="assets/cube-red.webp" alt="" loading="lazy"><img src="assets/cube-orange.webp" alt="" loading="lazy"></div>
+              <img class="lifted" src="assets/cube-green.webp" alt="" loading="lazy" style="margin-left:-76px; top:14px;">
+              <svg class="arrow" viewBox="0 0 110 70" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="width:92px; margin-left:-14px; top:26px;"><path d="M4 22C30 2 62 8 78 44" stroke-dasharray="1 11"/><path d="M64 38l15 10 5-17"/></svg>
+            </div>
+            <div class="step-text">
+              <span class="num">1</span><h3>Drag &amp; sort</h3>
+              <p>Pick up a cube from the top of a column and drop it onto another one. Plan ahead, because your moves are limited.</p>
+            </div>
+          </article>
+
+          <article class="step reveal" style="--rd:.1s">
+            <div class="board" aria-hidden="true">
+              <div class="col"><img src="assets/cube-pink.webp" alt="" loading="lazy"><img src="assets/cube-navy.webp" alt="" loading="lazy"></div>
+              <div class="col glow"><img src="assets/cube-blue.webp" alt="" loading="lazy"><img src="assets/cube-blue.webp" alt="" loading="lazy"><img src="assets/cube-blue.webp" alt="" loading="lazy"></div>
+              <div class="col"><img src="assets/cube-orange.webp" alt="" loading="lazy"><img src="assets/cube-brown.webp" alt="" loading="lazy"><img src="assets/cube-yellow.webp" alt="" loading="lazy"></div>
+              <span class="spark" style="left:27%; top:26%; --s:26px;">✦</span>
+              <span class="spark" style="right:26%; top:16%; --s:18px; --d:-.7s;">✦</span>
+              <span class="spark" style="right:30%; top:52%; --s:22px; --d:-1.3s;">✦</span>
+              <span class="spark" style="left:31%; top:60%; --s:16px; --d:-1.8s;">✦</span>
+            </div>
+            <div class="step-text">
+              <span class="num">2</span><h3>Match three</h3>
+              <p>Bring three cubes of the same colour together in a column and they pop, making room for your next move.</p>
+            </div>
+          </article>
+
+          <article class="step reveal" style="--rd:.2s">
+            <div class="board" aria-hidden="true">
+              <span class="ribbon">Excellent!</span>
+              <img class="prize floaty" src="assets/chest.webp" alt="" width="168" height="179" loading="lazy" style="width:112px; left:50%; margin-left:-92px; bottom:26px; --t:5s;">
+              <img class="prize floaty" src="assets/coins.webp" alt="" width="220" height="177" loading="lazy" style="width:76px; left:50%; margin-left:24px; bottom:22px; --t:5s; --d:-2s;">
+              <span class="spark" style="left:20%; top:44%; --s:24px;">✦</span>
+              <span class="spark" style="right:18%; top:40%; --s:20px; --d:-.9s;">✦</span>
+              <span class="spark" style="left:46%; top:36%; --s:16px; --d:-1.5s;">✦</span>
+            </div>
+            <div class="step-text">
+              <span class="num">3</span><h3>Clear the board</h3>
+              <p>Pop every cube to win the level. Leftover moves turn into bonus coins, so a tidy solution really pays off.</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ Screenshots ============ -->
+    <section class="pad screens on-dark" id="screens">
+      <svg class="stars" aria-hidden="true" width="100%" height="100%">
+        <g fill="#fff">
+          <circle cx="6%" cy="12%" r="1.6" opacity=".7"/><circle cx="18%" cy="30%" r="1.1" opacity=".5"/><circle cx="31%" cy="9%" r="1.3" opacity=".6"/>
+          <circle cx="47%" cy="22%" r="1" opacity=".5"/><circle cx="62%" cy="8%" r="1.7" opacity=".7"/><circle cx="76%" cy="26%" r="1.1" opacity=".5"/>
+          <circle cx="90%" cy="13%" r="1.4" opacity=".6"/><circle cx="96%" cy="42%" r="1" opacity=".4"/><circle cx="3%" cy="58%" r="1.2" opacity=".4"/>
+          <circle cx="12%" cy="88%" r="1.5" opacity=".5"/><circle cx="52%" cy="94%" r="1.2" opacity=".4"/><circle cx="84%" cy="90%" r="1.6" opacity=".5"/>
+        </g>
+      </svg>
+      <div class="wrap shots-head reveal">
+        <div>
+          <span class="eyebrow">Screenshots</span>
+          <h2 class="title">Take a peek inside</h2>
+        </div>
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label="Previous screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Next screenshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="shots" id="shots" tabindex="0" aria-label="Game screenshots">
+        <figure class="shot">
+          <div class="phone"><img src="assets/screen-gameplay.webp" alt="A level with ten columns of colourful cubes and mystery cubes" width="600" height="1304" loading="lazy"></div>
+          <figcaption><b>Sort the board</b><span>Colourful cubes, mystery cubes and limited moves.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone"><img src="assets/screen-win.webp" alt="Fireworks and the Puffy Match logo after winning a level" width="600" height="1304" loading="lazy"></div>
+          <figcaption><b>Celebrate every win</b><span>Fireworks included.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone"><img src="assets/screen-home.webp" alt="The home screen with the mascot and event buttons" width="600" height="1304" loading="lazy"></div>
+          <figcaption><b>Your cozy home</b><span>Every event one tap away.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone"><img src="assets/screen-volcano.webp" alt="Volcano Escape: a stairway of stones up a lava mountain" width="600" height="1304" loading="lazy"></div>
+          <figcaption><b>Volcano Escape</b><span>Climb to the treasure before the lava does.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone"><img src="assets/screen-cup.webp" alt="Puffy Cup tournament ranking" width="600" height="1304" loading="lazy"></div>
+          <figcaption><b>Puffy Cup</b><span>Outscore your rivals and win a chest.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone"><img src="assets/screen-cloud.webp" alt="Cloud Drops reward list" width="600" height="1304" loading="lazy"></div>
+          <figcaption><b>Cloud Drops</b><span>Collect drops and unlock rewards.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone"><img src="assets/screen-leaderboard.webp" alt="The leaderboard with a podium for the top three players" width="600" height="1304" loading="lazy"></div>
+          <figcaption><b>Leaderboard</b><span>See who has climbed the highest.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone"><img src="assets/screen-win-card.webp" alt="Level complete card with coins and event progress" width="600" height="1304" loading="lazy"></div>
+          <figcaption><b>Rewards that add up</b><span>Coins, bonuses and event progress.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Events ============ -->
+    <section class="pad events on-dark" id="events">
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">Live Events</span>
+          <h2 class="title">Always something new to chase</h2>
+          <p class="sub">Every level you win counts towards the events running that day. Play your way and the rewards follow.</p>
+        </div>
+        <div class="event-grid">
+          <article class="event reveal">
+            <img src="assets/event-cloud-drops.webp" alt="" width="255" height="260" loading="lazy">
+            <h3>Cloud Drops</h3>
+            <p>Collect drops with every win, fill the bar and unlock a long trail of rewards.</p>
+          </article>
+          <article class="event reveal" style="--rd:.06s">
+            <img src="assets/event-puffy-cup.webp" alt="" width="245" height="260" loading="lazy">
+            <h3>Puffy Cup</h3>
+            <p>Earn cups, climb past your rivals and finish near the top to win a chest.</p>
+          </article>
+          <article class="event reveal" style="--rd:.12s">
+            <img src="assets/event-puffy-streak.webp" alt="" width="260" height="249" loading="lazy">
+            <h3>Puffy Streak</h3>
+            <p>Win levels in a row to grow your streak. Every new tier brings a reward.</p>
+          </article>
+          <article class="event reveal" style="--rd:.18s">
+            <img src="assets/event-daily-puffs.webp" alt="" width="260" height="239" loading="lazy">
+            <h3>Daily Puffs</h3>
+            <p>A fresh set of missions every day, each one with a prize of its own.</p>
+          </article>
+          <article class="event reveal">
+            <img src="assets/event-puffy-pass.webp" alt="" width="253" height="260" loading="lazy">
+            <h3>Puffy Pass</h3>
+            <p>A reward track with a free and a premium prize waiting on every tier.</p>
+          </article>
+          <article class="event reveal" style="--rd:.06s">
+            <img src="assets/event-balloon-race.webp" alt="" width="259" height="260" loading="lazy">
+            <h3>Balloon Race</h3>
+            <p>Race rival balloons to the finish line. Keep winning to fly higher.</p>
+          </article>
+          <article class="event reveal" style="--rd:.12s">
+            <img src="assets/event-volcano-escape.webp" alt="" width="259" height="260" loading="lazy">
+            <h3>Volcano Escape</h3>
+            <p>Join a group, win level after level to outrun the lava and share the treasure.</p>
+          </article>
+          <article class="event reveal" style="--rd:.18s">
+            <img src="assets/event-leaderboard.webp" alt="" width="215" height="216" loading="lazy">
+            <h3>Leaderboard</h3>
+            <p>The more levels you beat, the higher you climb. Aim for the podium.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Puffies ============ -->
+    <section class="pad puffies" id="puffies">
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">Characters</span>
+          <h2 class="title">Meet the Puffies</h2>
+          <p class="sub">Fifteen squishy friends are waiting for you. Pick your favourite as your avatar and show it off on the leaderboard.</p>
+        </div>
+        <ul class="puffy-grid">
+          <li class="puffy reveal" style="--bg:#ffe1ec; --edge:#f6bfd3;"><img src="assets/puffy-01.webp" alt="Cupcake Puffy with a cherry on top" width="245" height="300" loading="lazy"></li>
+          <li class="puffy reveal" style="--bg:#efe0ff; --edge:#d6bdf5; --rd:.05s;"><img src="assets/puffy-02.webp" alt="Star Puffy in a wizard hat" width="300" height="293" loading="lazy" style="--d:-1s"></li>
+          <li class="puffy reveal" style="--bg:#dcecff; --edge:#b8d3f7; --rd:.1s;"><img src="assets/puffy-03.webp" alt="Astronaut Puffy" width="286" height="293" loading="lazy" style="--d:-2s"></li>
+          <li class="puffy reveal" style="--bg:#fff0cf; --edge:#f3d89b; --rd:.15s;"><img src="assets/puffy-04.webp" alt="Rainbow cloud Puffy" width="300" height="267" loading="lazy" style="--d:-3s"></li>
+          <li class="puffy reveal" style="--bg:#ffe9c9; --edge:#f4cf98; --rd:.2s;"><img src="assets/puffy-05.webp" alt="Lantern Puffy" width="244" height="300" loading="lazy" style="--d:-4s"></li>
+          <li class="puffy reveal" style="--bg:#ffe3d6; --edge:#f6c3ad;"><img src="assets/puffy-06.webp" alt="Sushi Puffy" width="267" height="225" loading="lazy" style="--d:-1.5s"></li>
+          <li class="puffy reveal" style="--bg:#e2f5d6; --edge:#bfe3aa; --rd:.05s;"><img src="assets/puffy-07.webp" alt="Tree stump Puffy" width="294" height="254" loading="lazy" style="--d:-2.5s"></li>
+          <li class="puffy reveal" style="--bg:#ffe6cc; --edge:#f6c79b; --rd:.1s;"><img src="assets/puffy-08.webp" alt="Campfire Puffy" width="277" height="264" loading="lazy" style="--d:-3.5s"></li>
+          <li class="puffy reveal" style="--bg:#dff3ff; --edge:#b5dcf5; --rd:.15s;"><img src="assets/puffy-09.webp" alt="Snowflake Puffy" width="250" height="256" loading="lazy" style="--d:-.5s"></li>
+          <li class="puffy reveal" style="--bg:#ece2ff; --edge:#cfbff3; --rd:.2s;"><img src="assets/puffy-10.webp" alt="Sleepy moon Puffy" width="270" height="269" loading="lazy" style="--d:-4.5s"></li>
+          <li class="puffy reveal" style="--bg:#d9efff; --edge:#b0d6f5;"><img src="assets/puffy-11.webp" alt="Water drop Puffy" width="246" height="279" loading="lazy" style="--d:-2s"></li>
+          <li class="puffy reveal" style="--bg:#e6f7d2; --edge:#c2e39f; --rd:.05s;"><img src="assets/puffy-12.webp" alt="Four-leaf clover Puffy" width="273" height="264" loading="lazy" style="--d:-3s"></li>
+          <li class="puffy reveal" style="--bg:#f0e3ff; --edge:#d7bff5; --rd:.1s;"><img src="assets/puffy-13.webp" alt="Crystal Puffy" width="289" height="277" loading="lazy" style="--d:-1s"></li>
+          <li class="puffy reveal" style="--bg:#fff1cc; --edge:#f2d894; --rd:.15s;"><img src="assets/puffy-14.webp" alt="Compass Puffy" width="253" height="293" loading="lazy" style="--d:-4s"></li>
+          <li class="puffy reveal" style="--bg:#ebe1ff; --edge:#cebdf3; --rd:.2s;"><img src="assets/puffy-15.webp" alt="Telescope Puffy" width="283" height="278" loading="lazy" style="--d:-2.8s"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Studio ============ -->
+    <section class="pad studio" id="studio">
+      <div class="wrap">
+        <div class="studio-grid">
+          <div class="reveal">
+            <img class="wordmark" src="assets/ugallo-wordmark.webp" alt="Ugallo" width="720" height="263" loading="lazy">
+            <p class="wordmark-sub">Games</p>
+          </div>
+          <div class="reveal" style="--rd:.1s">
+            <span class="eyebrow">The Studio</span>
+            <h2 class="title">We make fun puzzle games</h2>
+            <p class="body">Ugallo Games is the studio behind Puffy Match.</p>
+          </div>
+        </div>
+
+        <h2 class="sr-only" id="support">Support &amp; Information</h2>
+        <div class="help reveal">
+          <a href="https://ufuk-guney.github.io/puffy-match-privacy/support.html">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.2.9-1.2 1.7"/><path d="M12 16.6h.01"/></svg></span>
+            <div><b>Support</b><span>Need help with the game? Start here.</span></div>
+            <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://ufuk-guney.github.io/puffy-match-privacy/privacy-policy.html">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.4-3 8-7.5 9.4-4.5-1.4-7.5-5-7.5-9.4V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>
+            <div><b>Privacy Policy</b><span>How your data is handled.</span></div>
+            <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- ============ Footer ============ -->
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top">
+        <img src="assets/app-icon.webp" alt="" width="36" height="36" loading="lazy">
+        <span>Puffy Match</span>
+      </a>
+      <a href="https://ufuk-guney.github.io/puffy-match-privacy/support.html">Support</a>
+      <a href="https://ufuk-guney.github.io/puffy-match-privacy/privacy-policy.html">Privacy Policy</a>
+      <span>© 2026 Ugallo Games</span>
+    </div>
+  </footer>
+
+  <script>
+    // Store pages. Paste the full URLs here and the download buttons appear in the hero.
+    var STORE_LINKS = {
+      ios: "",      // e.g. https://apps.apple.com/app/id0000000000
+      android: ""   // e.g. https://play.google.com/store/apps/details?id=com.ugallo.puffymatch
+    };
+
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+
+      document.querySelectorAll("[data-store]").forEach(function (a) {
+        var url = STORE_LINKS[a.getAttribute("data-store")];
+        if (url) { a.href = url; a.hidden = false; }
+      });
+
+      var header = document.querySelector(".site-header");
+      var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 24); };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      var menuBtn = document.querySelector(".menu-btn");
+      var links = document.getElementById("nav-links");
+      var setMenu = function (open) {
+        links.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) header.classList.add("scrolled"); else onScroll();
+      };
+      menuBtn.addEventListener("click", function () { setMenu(!links.classList.contains("open")); });
+      links.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+
+      var shots = document.getElementById("shots");
+      document.querySelectorAll(".arrows button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var card = shots.querySelector(".shot");
+          var step = (card ? card.getBoundingClientRect().width + 28 : 280) * 2;
+          shots.scrollBy({ left: step * Number(b.getAttribute("data-dir")), behavior: "smooth" });
+        });
+      });
+
+      var items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
